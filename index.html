@@ -35,7 +35,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 @keyframes bob{to{transform:translateY(-6px)}}
 .tm{position:absolute;left:6%;right:6%;bottom:1px;height:17px;border-radius:9px;background:#fff;overflow:hidden;font-size:13px;font-weight:800;line-height:17px;text-align:center}
 .tm i{position:absolute;inset:0 auto 0 0;background:var(--butter)}.tm b{position:relative}
-.plot{position:absolute;border-radius:22px;background:#6fb98a;overflow:hidden;width:calc(5*var(--ts));height:calc(4*var(--ts));left:calc(var(--x)*var(--ts));top:calc(var(--y)*var(--ts));cursor:pointer;z-index:0;display:block}
+.plot{position:absolute;border-radius:22px;background:#6fb98a;width:calc(5*var(--ts));height:calc(4*var(--ts));left:calc(var(--x)*var(--ts));top:calc(var(--y)*var(--ts));cursor:pointer;z-index:0;display:block}
 .plot>svg{position:absolute;width:26%}
 .plot>span{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:9px 14px;border-radius:14px;background:#fff3d6;box-shadow:0 4px 0 #a9744b;text-align:center;font-size:15px}
 .ghost #world{outline:3px dashed #fff;outline-offset:-2px;background-image:repeating-conic-gradient(#c9f0b8 0 25%,#a7dd95 0 50%)}
@@ -388,7 +388,7 @@ const near=(x,y)=>[[0,1],[1,0],[-1,0],[0,-1],[0,0]].map(d=>[x+d[0],y+d[1]]).find
 const avatar=()=>{me.el.firstChild.innerHTML=av(S);$('me').innerHTML=av(S);const q=ra.find(a=>a.me);if(q)q.el.firstChild.innerHTML=av(S);let z=ra.find(a=>a.who==='pet');if(q&&S.pet==='none'){if(z){z.el.remove();ra=ra.filter(a=>a!==z)}}else if(q){if(!z)z=ract('v slow','','pet');z.el.firstChild.innerHTML=animal(S.pet)}pet.el.hidden=S.pet==='none';pet.el.firstChild.innerHTML=S.pet==='none'?'':animal(S.pet)};
 const crowd=()=>{const n=Math.min(7,Math.ceil(pop()/2));while(folk.length<n){const p=near(rnd(0,4),rnd(4,11))||[2,7],a={x:p[0],y:p[1]};a.el=mk('v slow',animal(pick(['bunny','cat','bear','frog','chick'])));put(a);folk.push(a)}while(folk.length>n)folk.pop().el.remove()};
 const boot=()=>{leave();W.innerHTML='';for(const k in els)delete els[k];folk=[];
-PL.forEach((p,i)=>{if(S.plots.includes(i))return;const e=document.createElement('button');e.className='plot';e.dataset.a='plot:'+i;e.style.cssText=`--x:${p[0]*5};--y:${p[1]*4}`;e.innerHTML=[[4,-4],[38,-9],[72,-3],[1,52],[74,54],[36,64]].map((q,j)=>spr(j%3===1?'sakura':'tree').replace('<svg',`<svg style="left:${q[0]}%;top:${q[1]}%"`)).join('')+`<span class="pop">New land<br>${cost(p[2])}</span>`;W.append(e)});
+PL.forEach((p,i)=>{if(S.plots.includes(i))return;const e=document.createElement('button');e.className='plot';e.dataset.a='plot:'+i;e.style.cssText=`--x:${p[0]*5};--y:${p[1]*4}`;e.innerHTML=[[4,3],[38,0],[71,4],[2,54],[72,56],[37,59]].map((q,j)=>spr(j%3===1?'sakura':'tree').replace('<svg',`<svg style="left:${q[0]}%;top:${q[1]}%"`)).join('')+`<span class="pop">New land<br>${cost(p[2])}</span>`;W.append(e)});
 S.objs.forEach(drawObj);const s=near(me.x,me.y)||[2,7];me.x=s[0];me.y=s[1];me.el=mk('',''),pet.el=mk('v slow','');put(me);put(pet);avatar();crowd();hud()};
 /* walking */
 let wt;const walk=(tx,ty)=>{const g=near(tx,ty);if(!g)return;const k=(x,y)=>x+y*10,from={[k(me.x,me.y)]:-1},qu=[[me.x,me.y]];for(let i=0;i<qu.length;i++){const[x,y]=qu[i];if(x===g[0]&&y===g[1])break;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=k(x+a,y+b);if(from[n]===undefined&&free(x+a,y+b)){from[n]=k(x,y);qu.push([x+a,y+b])}}}
